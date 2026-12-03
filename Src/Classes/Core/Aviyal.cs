@@ -937,6 +937,7 @@ public class WindowManager : IWindowManager
     public List<Window>? initWindows { get; set; } // initWindows := initial set of windows to start the WM with
     public List<Workspace?> workspaces { get; } = new();
     public Workspace focusedWorkspace { get; private set; }
+    public Workspace lastFocusedWorkspace { get; private set; }
 
     // all windows managed by the wm
     public List<Window?> windows
@@ -1046,6 +1047,7 @@ public class WindowManager : IWindowManager
     {
         workspaces.ForEach(wksp => wksp?.Hide());
         wksp.Focus();
+        lastFocusedWorkspace = focusedWorkspace;
         focusedWorkspace = wksp;
         Logger.Log($"Focusing wksp to {focusedWorkspaceIndex} by {dbgStr}");
     }
@@ -1061,7 +1063,7 @@ public class WindowManager : IWindowManager
         wnd.workspace = index;
         workspaces[index]?.Add(wnd);
         FocusWorkspace(workspaces[index]!, "ShiftFocusedWindowToWorkspace()");
-        focusedWorkspace = workspaces[index]!;
+        // focusedWorkspace = workspaces[index]!;
         wnd.Focus();
     }
 
@@ -1207,6 +1209,7 @@ public class WindowManager : IWindowManager
 
                     workspaceAnimation.Play();
                     focusedWorkspace.Hide();
+                    lastFocusedWorkspace = focusedWorkspace;
                     focusedWorkspace = workspaces[next]!;
                     focusedWorkspace?.Update(); // when animation finishes, margins dont match
                     focusedWorkspace?.Redraw(); // manually redraw
@@ -1276,6 +1279,7 @@ public class WindowManager : IWindowManager
 
                     workspaceAnimation.Play();
                     focusedWorkspace.Hide();
+                    lastFocusedWorkspace = focusedWorkspace;
                     focusedWorkspace = workspaces[prev]!;
                     focusedWorkspace?.Update();
                     focusedWorkspace?.Redraw();
@@ -1291,6 +1295,11 @@ public class WindowManager : IWindowManager
 
         RunQueued(CleanGhostWindows);
         //WM_EVENT("FocusPreviousWorkspace");
+    }
+
+    public void FocusLastWorkspace() {
+        RunQueued(() => FocusWorkspace(lastFocusedWorkspace));
+        RunQueued(CleanGhostWindows);
     }
 
     public void ShiftFocusedWindowToNextWorkspace()

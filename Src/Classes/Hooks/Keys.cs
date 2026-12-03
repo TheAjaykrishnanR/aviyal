@@ -31,7 +31,7 @@ public class KeyEventsListener : IDisposable
     //bool letKeyPass = true;
     bool hotkeyPressed = false; // if hotkey keys combo are remaining pressed
     uint dt = 0;
-    const int HOTKEY_COMBO_TIMEOUT = 500;
+    const int HOTKEY_COMBO_TIMEOUT = 1000; // capture buffer will be discarded if two keys are this much time apart or more
     const int KEY_REMOVE_DELAY = 200; // delay time in removing a key from the capture
 
     /* returns the keymap whose keys are the strict subset of the search(capture) sequence

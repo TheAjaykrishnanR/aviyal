@@ -39,6 +39,7 @@ public class Config : IJson<Config>
         // focus workspaces
         new() { keys = [VK.LCONTROL, VK.LSHIFT, VK.L], command = COMMAND.FOCUS_NEXT_WORKSPACE },
         new() { keys = [VK.LCONTROL, VK.LSHIFT, VK.H], command = COMMAND.FOCUS_PREVIOUS_WORKSPACE },
+        new() { keys = [VK.LCONTROL, VK.LSHIFT, VK.B], command = COMMAND.FOCUS_LAST_WORKSPACE },
         // close window
         new() { keys = [VK.LCONTROL, VK.LSHIFT, VK.X], command = COMMAND.CLOSE_FOCUSED_WINDOW },
         // toggle floating window

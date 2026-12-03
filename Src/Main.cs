@@ -18,13 +18,10 @@ using Com;
 
 class Aviyal : IDisposable
 {
-    static string version = "0.2.9";
+    static string version = "0.3.0";
     static string changelog =
         @"
-- fix: socket server no longer binds to all interfaces
-- fix: luanched process now execute in their original locations as working directory
-- feat: implemented ShellExecute COM api that doesn't crash applications like chrome upon launching unlike our previous ExecuteUnelevated
-- feat: call windows uri links using URI command similar to EXEC
+- feat: hotkey to alternate between current and last focused workspaces
 - version bump
 ";
 
@@ -53,6 +50,7 @@ class Aviyal : IDisposable
         {
             { COMMAND.FOCUS_NEXT_WORKSPACE, () => wm.FocusNextWorkspace() },
             { COMMAND.FOCUS_PREVIOUS_WORKSPACE, () => wm.FocusPreviousWorkspace() },
+            { COMMAND.FOCUS_LAST_WORKSPACE, () => wm.FocusLastWorkspace() },
             { COMMAND.CLOSE_FOCUSED_WINDOW, () => wm.CloseFocusedWindow() },
             { COMMAND.FOCUS_LEFT_WINDOW, () => wm.FocusAdjacentWindow(EDGE.LEFT) },
             { COMMAND.FOCUS_TOP_WINDOW, () => wm.FocusAdjacentWindow(EDGE.TOP) },
@@ -578,6 +576,7 @@ public enum COMMAND
 {
     FOCUS_NEXT_WORKSPACE,
     FOCUS_PREVIOUS_WORKSPACE,
+    FOCUS_LAST_WORKSPACE,
     CLOSE_FOCUSED_WINDOW,
     FOCUS_RIGHT_WINDOW,
     FOCUS_TOP_WINDOW,
